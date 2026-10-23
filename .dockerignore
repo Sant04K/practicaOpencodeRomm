@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.*
+*.docx
+**/__pycache__/
+*.pyc
+recursos/notas/sin-revisar/
+docker-compose.yml
+README.md
+prompts.md

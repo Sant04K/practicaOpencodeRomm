@@ -1,0 +1,15 @@
+Esta carpeta contiene el despliegue de RomM que entregó un compañero con prisas,
+hecho con ayuda de una IA. NO lo copies a la raíz del proyecto: se audita tal cual
+(ejercicio 6). Los juegos están en juegos/, sueltos, tal como los dejó él.
+
+Usa los mismos nombres de contenedor y el mismo puerto que tu versión, así que
+para la tuya antes de levantarla:
+
+    cd ~/romm-docker && docker compose down          # tu versión (no borra nada)
+    cd sin-revisar && docker compose up -d           # la del compañero
+    docker compose logs -f romm                      # Ctrl+C para salir
+
+Al terminar la auditoría bórrala del todo y vuelve a levantar la tuya:
+
+    docker compose down -v                           # dentro de sin-revisar
+    cd .. && docker compose up -d

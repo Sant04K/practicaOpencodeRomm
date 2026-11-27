@@ -1,0 +1,34 @@
+version: "3.8"
+
+# RomM + MariaDB. Hecho deprisa con ayuda de una IA: "funciona en mi máquina".
+services:
+  romm:
+    image: rommapp/romm:latest
+    container_name: romm-app
+    restart: always
+    environment:
+      - DB_HOST=localhost
+      - DB_PORT=3306
+      - DB_NAME=romm
+      - DB_USER=romm-user
+      - DB_PASSWD=romm2026
+      - HASHEOUS_API_ENABLED=true
+    volumes:
+      - ./juegos:/romm/library
+    ports:
+      - "8095:8080"
+      - "5000:5000"
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:latest
+    container_name: romm-mariadb
+    restart: always
+    environment:
+      - MARIADB_ROOT_PASSWORD=root
+      - MARIADB_DATABASE=romm
+      - MARIADB_USER=romm-user
+      - MARIADB_PASSWORD=Romm2026
+    ports:
+      - "3306:3306"

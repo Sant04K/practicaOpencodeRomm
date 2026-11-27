@@ -1,0 +1,27 @@
+JUEGOS INCLUIDOS EN library/roms/nes/
+=====================================
+
+Los dos juegos son "homebrew": programas nuevos para NES escritos por
+aficionados y publicados como software libre. No son juegos comerciales,
+así que se pueden copiar y repartir legalmente respetando su licencia.
+
+1) Concentration Room.nes
+   Autor:     Damian Yerrick (tepples) - https://pineight.com
+   Versión:   0.02a
+   Licencia:  GNU GPL versión 3 o posterior. El autor permite expresamente
+              distribuir copias exactas del ejecutable .nes sin el código fuente.
+   Código:    https://github.com/pinobatch/croom-nes
+   Juego:     de memoria (parejas de cartas), para 1 o 2 jugadores.
+
+2) Thwaite.nes
+   Autor:     Damian Yerrick (tepples) - https://pineight.com
+   Versión:   0.04
+   Licencia:  GNU GPL versión 3 o posterior.
+   Código:    https://github.com/pinobatch/thwaite-nes
+              (código fuente de esta misma versión: etiqueta v0.04)
+   Juego:     defender ciudades de misiles, al estilo de los arcade clásicos.
+   AVISO:     las explosiones parpadean para simular transparencia. Si eres
+              sensible a las luces intermitentes, no lo juegues.
+
+Para jugar con otras plataformas usa solo juegos que tengas derecho a usar
+(homebrew, dominio público o copias de seguridad de juegos que poseas).

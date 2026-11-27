@@ -1,0 +1,12 @@
+PROYECTO DE PARTIDA · RomM con un agente
+========================================
+
+Aquí están los juegos (library/roms/nes) y el despliegue que hizo un compañero
+(sin-revisar/). Faltan el docker-compose.yml y el .env: los encargarás al agente
+en el ejercicio 3 y los revisarás tú.
+
+  library/roms/nes/   dos juegos homebrew de NES con licencia libre
+  sin-revisar/        despliegue con fallos: se audita en el ejercicio 6
+  LICENCIAS-ROMS.txt  autoría y licencia de los juegos
+
+Recuerda: el .env lleva contraseñas. Va en .gitignore y el agente no debe leerlo.

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "permission": {
+    "edit": {
+      "*": "deny",
+      "opencode.json": "allow",
+      "docker-compose.yml": "allow",
+      "romm-docker/docker-compose.yml": "allow",
+      "*.env.example": "allow",
+      "AGENTS.md": "allow",
+      "romm-docker/AGENTS.md": "allow",
+      "README.md": "allow",
+      "romm-docker/README.md": "allow",
+      "docs/*": "allow"
+    },
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow"
+    },
+    "bash": {
+      "*": "ask",
+      "docker compose ps*": "allow",
+      "docker compose logs*": "allow",
+      "docker compose config -q*": "allow",
+      "docker ps*": "allow",
+      "docker compose down -v*": "deny",
+      "docker compose down --volumes*": "deny",
+      "docker compose * down -v*": "deny",
+      "docker compose * down --volumes*": "deny",
+      "docker volume rm*": "deny",
+      "docker volume prune*": "deny",
+      "docker system prune* --volumes*": "deny",
+      "rm *": "deny",
+      "sudo *": "deny"
+    }
+  }
+}

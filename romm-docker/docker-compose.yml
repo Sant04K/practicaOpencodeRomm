@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: romm-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD}
+      MARIADB_DATABASE: romm
+      MARIADB_USER: romm-user
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  romm:
+    image: rommapp/romm:latest
+    container_name: romm-app
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: romm
+      DB_USER: romm-user
+      DB_PASSWD: ${DB_PASSWORD}
+    ports:
+      - "${ROMM_PORT}:8080"
+    volumes:
+      - ./library:/romm/library
+      - ./assets:/romm/assets
+      - romm_resources:/romm/resources
+      - romm_redis_data:/redis-data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  romm_resources:
+  romm_redis_data:
